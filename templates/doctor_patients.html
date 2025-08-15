@@ -1,0 +1,38 @@
+<!-- templates/doctor_patients.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>My Patients</h2>
+{% if patients %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Contact</th>
+            <th>Assigned Room</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.contact_number }}</td>
+            <td>
+                {% if patient.room %}
+                {{ patient.room.room_type }} - Room {{ patient.room.room_number }}
+                {% else %}
+                Not Assigned
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('patient_details', patient_id=patient.patient_id) }}" class="btn btn-sm btn-info">View Details</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No patients assigned.</p>
+{% endif %}
+<p><a href="{{ url_for('doctor_dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

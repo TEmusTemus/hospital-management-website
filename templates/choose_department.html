@@ -1,0 +1,23 @@
+<!-- templates/choose_department.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Choose Department</h2>
+<form method="post">
+    <div class="row">
+        {% for department in departments %}
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ department.name }}</h5>
+                    <p class="card-text">
+                        <!-- You can add department details here if available -->
+                    </p>
+                    <button type="submit" name="department_id" value="{{ department.department_id }}" class="btn btn-primary">Select Department</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</form>
+<a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+{% endblock %}

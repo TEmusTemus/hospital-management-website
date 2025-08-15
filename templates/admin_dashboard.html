@@ -1,0 +1,233 @@
+<!-- templates/admin_dashboard.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Administrator Dashboard</h2>
+
+<!-- Unverified Doctors Section -->
+<div class="mb-5">
+    <h3>Unverified Doctors</h3>
+    {% if unverified_doctors %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in unverified_doctors %}
+            <tr>
+                <td>{{ doctor.name }}</td>
+                <td>{{ doctor.department.name }}</td>
+                <td>{{ doctor.contact_number }}</td>
+                <td>
+                    <form action="{{ url_for('verify_doctor', doctor_id=doctor.doctor_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-success">Verify</button>
+                    </form>
+                    <a href="{{ url_for('edit_doctor', doctor_id=doctor.doctor_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_doctor', doctor_id=doctor.doctor_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No unverified doctors found.</p>
+    {% endif %}
+</div>
+
+<!-- Verified Doctors Section -->
+<div class="mb-5">
+    <h3>Verified Doctors</h3>
+    {% if verified_doctors %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Available</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in verified_doctors %}
+            <tr>
+                <td>{{ doctor.name }}</td>
+                <td>{{ doctor.department.name }}</td>
+                <td>{{ 'Yes' if doctor.available else 'No' }}</td>
+                <td>{{ doctor.contact_number }}</td>
+                <td>
+                    <form action="{{ url_for('unverify_doctor', doctor_id=doctor.doctor_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-secondary">Unverify</button>
+                    </form>
+                    <a href="{{ url_for('edit_doctor', doctor_id=doctor.doctor_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_doctor', doctor_id=doctor.doctor_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No verified doctors found.</p>
+    {% endif %}
+</div>
+
+<!-- Departments Section -->
+<div class="mb-5">
+    <h3>Departments</h3>
+    <p><a href="{{ url_for('create_department') }}" class="btn btn-primary btn-sm">Create New Department</a></p>
+    {% if departments %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for department in departments %}
+            <tr>
+                <td>{{ department.name }}</td>
+                <td>
+                    <a href="{{ url_for('edit_department', department_id=department.department_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_department', department_id=department.department_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No departments found.</p>
+    {% endif %}
+</div>
+
+<!-- Nurses Section -->
+<div class="mb-5">
+    <h3>Nurses</h3>
+    <p><a href="{{ url_for('create_nurse') }}" class="btn btn-primary btn-sm">Add New Nurse</a></p>
+    {% if nurses %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Assigned Room</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for nurse in nurses %}
+            <tr>
+                <td>{{ nurse.name }}</td>
+                <td>
+                    {% if nurse.room %}
+                    {{ nurse.room.room_type }} - Room {{ nurse.room.room_number }}
+                    {% else %}
+                    Not Assigned
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('edit_nurse', nurse_id=nurse.nurse_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_nurse', nurse_id=nurse.nurse_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No nurses found.</p>
+    {% endif %}
+</div>
+
+<!-- Patients Section -->
+<div class="mb-5">
+    <h3>Patients</h3>
+    {% if patients %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Assigned Doctor</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients %}
+            <tr>
+                <td>{{ patient.name }}</td>
+                <td>
+                    {% if patient.assigned_doctor %}
+                    Dr. {{ patient.assigned_doctor.name }}
+                    {% else %}
+                    Not Assigned
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('patient_details', patient_id=patient.patient_id) }}" class="btn btn-sm btn-info">View Details</a>
+                    <a href="{{ url_for('edit_patient_details', patient_id=patient.patient_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_patient', patient_id=patient.patient_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No patients found.</p>
+    {% endif %}
+</div>
+
+<!-- Rooms Section -->
+<div class="mb-5">
+    <h3>Rooms</h3>
+    <p><a href="{{ url_for('create_room') }}" class="btn btn-primary btn-sm">Create New Room</a></p>
+    {% if rooms %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Room Type</th>
+                <th>Room Number</th>
+                <th>Bed Number</th>
+                <th>Patient</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for room in rooms %}
+            <tr>
+                <td>{{ room.room_type }}</td>
+                <td>{{ room.room_number }}</td>
+                <td>{{ room.bed_number }}</td>
+                <td>
+                    {% if room.patient %}
+                    {{ room.patient.name }}
+                    {% else %}
+                    Not Occupied
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('edit_room', room_id=room.room_id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form action="{{ url_for('delete_room', room_id=room.room_id) }}" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No rooms found.</p>
+    {% endif %}
+</div>
+{% endblock %}

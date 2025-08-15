@@ -1,0 +1,30 @@
+<!-- templates/doctor_dashboard.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Doctor Dashboard</h2>
+<p>Welcome, Dr. {{ doctor.name }}!</p>
+<div class="row">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="{{ url_for('doctor_patients') }}" class="list-group-item list-group-item-action">My Patients</a>
+            <a href="{{ url_for('update_doctor_info') }}" class="list-group-item list-group-item-action">Update Personal Information</a>
+            <a href="{{ url_for('set_availability') }}" class="list-group-item list-group-item-action">Set Availability</a>
+            <a href="{{ url_for('logout') }}" class="list-group-item list-group-item-action text-danger">Logout</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <!-- Display the number of assigned patients -->
+        <div class="alert alert-info">
+            You have {{ patients|length }} patients assigned.
+        </div>
+        <!-- Optionally, list the patients -->
+        <ul class="list-group mt-3">
+            {% for patient in patients %}
+            <li class="list-group-item">
+                {{ patient.name }} - <a href="{{ url_for('patient_details', patient_id=patient.patient_id) }}">View Details</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

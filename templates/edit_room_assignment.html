@@ -1,0 +1,46 @@
+<!-- templates/edit_room_assignment.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Edit Room Assignment for {{ patient.name }}</h2>
+<form method="post" class="needs-validation" novalidate>
+    <div class="mb-3">
+        <label for="room_id" class="form-label">Select Room:</label>
+        <select name="room_id" class="form-select" required>
+            {% for room in rooms %}
+            <option value="{{ room.room_id }}"
+                {% if room.patient_id == patient.patient_id %}selected{% endif %}
+                {% if room.patient_id and room.patient_id != patient.patient_id %}disabled{% endif %}>
+                {{ room.room_type }} - Room {{ room.room_number }}, Bed {{ room.bed_number }}
+                {% if room.patient_id and room.patient_id != patient.patient_id %}
+                    (Occupied by {{ room.patient.name }})
+                {% elif room.patient_id == patient.patient_id %}
+                    (Currently Assigned)
+                {% else %}
+                    (Available)
+                {% endif %}
+            </option>
+            {% endfor %}
+        </select>
+        <div class="invalid-feedback">Please select a room.</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Room Assignment</button>
+    <a href="{{ url_for('patient_details', patient_id=patient.patient_id) }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+<!-- JavaScript for form validation -->
+<script>
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+</script>
+{% endblock %}

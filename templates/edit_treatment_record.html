@@ -1,0 +1,32 @@
+<!-- templates/edit_treatment_record.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Edit Treatment Record</h2>
+<form method="post" class="needs-validation" novalidate>
+    <!-- Treatment Details -->
+    <div class="mb-3">
+        <label for="treatment_details" class="form-label">Treatment Details:</label>
+        <textarea name="treatment_details" class="form-control" rows="5" required>{{ record.treatment_details }}</textarea>
+        <div class="invalid-feedback">Please enter the treatment details.</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Record</button>
+    <a href="{{ url_for('patient_details', patient_id=record.patient_id) }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+<!-- JavaScript for form validation -->
+<script>
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+</script>
+{% endblock %}

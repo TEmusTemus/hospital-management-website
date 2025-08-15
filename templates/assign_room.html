@@ -1,0 +1,15 @@
+<!-- templates/assign_room.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Assign Room to {{ patient.name }}</h2>
+<form method="post">
+    <label for="room_id">Select Room:</label>
+    <select name="room_id" required>
+        {% for room in rooms %}
+        <option value="{{ room.room_id }}">{{ room.room_type }} - Room {{ room.room_number }}, Bed {{ room.bed_number }}</option>
+        {% endfor %}
+    </select><br>
+    <input type="submit" value="Assign Room">
+</form>
+<p><a href="{{ url_for('patient_details', patient_id=patient.patient_id) }}">Back to Patient Details</a></p>
+{% endblock %}

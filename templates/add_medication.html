@@ -1,0 +1,50 @@
+<!-- templates/add_medication.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Add Medication for {{ patient.name }}</h2>
+<form method="post" class="needs-validation" novalidate>
+    <!-- Medication Name -->
+    <div class="mb-3">
+        <label for="medication_name" class="form-label">Medication Name:</label>
+        <input type="text" name="medication_name" class="form-control" required>
+        <div class="invalid-feedback">Please enter the medication name.</div>
+    </div>
+    <!-- Dosage -->
+    <div class="mb-3">
+        <label for="dosage" class="form-label">Dosage:</label>
+        <input type="text" name="dosage" class="form-control" required>
+        <div class="invalid-feedback">Please enter the dosage.</div>
+    </div>
+    <!-- Start Date -->
+    <div class="mb-3">
+        <label for="start_date" class="form-label">Start Date:</label>
+        <input type="date" name="start_date" class="form-control" required>
+        <div class="invalid-feedback">Please select a start date.</div>
+    </div>
+    <!-- End Date -->
+    <div class="mb-3">
+        <label for="end_date" class="form-label">End Date:</label>
+        <input type="date" name="end_date" class="form-control">
+        <div class="form-text">Leave blank if ongoing.</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Medication</button>
+    <a href="{{ url_for('patient_details', patient_id=patient.patient_id) }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+<!-- JavaScript for form validation -->
+<script>
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+</script>
+{% endblock %}

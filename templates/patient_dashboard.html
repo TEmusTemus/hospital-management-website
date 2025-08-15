@@ -1,0 +1,23 @@
+<!-- templates/patient_dashboard.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Patient Dashboard</h2>
+<p>Welcome, {{ patient.name }}!</p>
+
+{% if patient.assigned_doctor %}
+<div class="alert alert-success" role="alert">
+    Your Assigned Doctor: Dr. {{ patient.assigned_doctor.name }} ({{ patient.assigned_doctor.department.name }})
+</div>
+<p><a href="{{ url_for('choose_department') }}" class="btn btn-secondary">Change Doctor</a></p>
+{% else %}
+<div class="alert alert-warning" role="alert">
+    You have not been assigned a doctor yet.
+</div>
+<p><a href="{{ url_for('choose_department') }}" class="btn btn-primary">Choose a Doctor</a></p>
+{% endif %}
+
+<p>
+    <a href="{{ url_for('update_patient_info') }}" class="btn btn-outline-primary">Update Personal Information</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Logout</a>
+</p>
+{% endblock %}

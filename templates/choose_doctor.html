@@ -1,0 +1,30 @@
+<!-- templates/choose_doctor.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Choose Doctor in {{ department.name }}</h2>
+<form method="post">
+    <div class="row">
+        {% for doctor in doctors %}
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Dr. {{ doctor.name }}</h5>
+                    <p class="card-text">
+                        Department: {{ doctor.department.name }}<br>
+                        Available: {{ 'Yes' if doctor.available else 'No' }}
+                    </p>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="doctor_id" value="{{ doctor.doctor_id }}" required>
+                        <label class="form-check-label">
+                            Select Dr. {{ doctor.name }}
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">Assign Doctor</button>
+</form>
+<p><a href="{{ url_for('choose_department') }}">Back to Departments</a></p>
+{% endblock %}

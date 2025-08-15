@@ -1,0 +1,21 @@
+<!-- templates/view_treatment_records.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Treatment Records for {{ patient.name }}</h2>
+{% if treatment_records %}
+    <ul>
+    {% for record in treatment_records %}
+        <li>Date: {{ record.date }}<br>
+            Doctor: Dr. {{ record.doctor.name }}<br>
+            Details: {{ record.treatment_details }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No treatment records found.</p>
+{% endif %}
+<p>
+    <a href="{{ url_for('add_treatment_record', patient_id=patient.patient_id) }}">Add Treatment Record</a> |
+    <a href="{{ url_for('doctor_dashboard') }}">Back to Dashboard</a>
+</p>
+{% endblock %}

@@ -1,0 +1,140 @@
+<!-- templates/patient_details.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Patient Details: {{ patient.name }}</h2>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Personal Information</h5>
+        <p class="card-text">
+            <strong>Age:</strong> {{ patient.age }}<br>
+            <strong>Gender:</strong> {{ patient.gender }}<br>
+            <strong>Contact:</strong> {{ patient.contact_number }}<br>
+            <strong>Address:</strong> {{ patient.address }}<br>
+        </p>
+        {% if session['user_type'] == 'doctor' %}
+        <a href="{{ url_for('edit_patient_details', patient_id=patient.patient_id) }}" class="btn btn-warning">Edit Patient Details</a>
+        {% elif session['user_type'] == 'administrator' %}
+        <a href="{{ url_for('edit_patient_details', patient_id=patient.patient_id) }}" class="btn btn-warning">Edit Patient Details</a>
+        <form action="{{ url_for('delete_patient', patient_id=patient.patient_id) }}" method="post" class="d-inline">
+            <button type="submit" class="btn btn-danger">Delete Patient</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Treatment Records -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Treatment Records</h5>
+        {% if patient.treatment_records %}
+        <ul class="list-group">
+            {% for record in patient.treatment_records %}
+            <li class="list-group-item">
+                <strong>Date:</strong> {{ record.date }}<br>
+                <strong>Doctor:</strong> Dr. {{ record.doctor.name }}<br>
+                <strong>Details:</strong> {{ record.treatment_details }}<br>
+                {% if session['user_type'] == 'doctor' and record.doctor_id == session['user_id'] %}
+                <a href="{{ url_for('edit_treatment_record', record_id=record.record_id) }}" class="btn btn-sm btn-warning mt-2">Edit</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No treatment records.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Medications -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Medications</h5>
+        {% if medications %}
+        <ul class="list-group">
+            {% for med in medications %}
+            <li class="list-group-item">
+                <strong>{{ med.medication.name }} ({{ med.medication.dosage }})</strong><br>
+                <strong>Start Date:</strong> {{ med.start_date }}<br>
+                <strong>End Date:</strong> {{ med.end_date or 'Ongoing' }}<br>
+                {% if session['user_type'] == 'doctor' %}
+                <a href="{{ url_for('edit_medication', patient_medication_id=med.id) }}" class="btn btn-sm btn-warning mt-2">Edit</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No medications prescribed.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Test Results -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Test Results</h5>
+        {% if test_results %}
+        <ul class="list-group">
+            {% for test in test_results %}
+            <li class="list-group-item">
+                <strong>{{ test.test_name }}</strong><br>
+                <strong>Date:</strong> {{ test.date }}<br>
+                <strong>Result:</strong> {{ test.result }}<br>
+                {% if session['user_type'] == 'doctor' %}
+                <a href="{{ url_for('edit_test_result', test_id=test.test_id) }}" class="btn btn-sm btn-warning mt-2">Edit</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No test results available.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Room Details -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Room Details</h5>
+        {% if room %}
+        <p class="card-text">
+            <strong>Room Type:</strong> {{ room.room_type }}<br>
+            <strong>Room Number:</strong> {{ room.room_number }}<br>
+            <strong>Bed Number:</strong> {{ room.bed_number }}<br>
+        </p>
+        {% if nurses %}
+        <h6>Assigned Nurses:</h6>
+        <ul class="list-group">
+            {% for nurse in nurses %}
+            <li class="list-group-item">
+                {{ nurse.name }} - {{ nurse.contact_number }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No nurses assigned to this room.</p>
+        {% endif %}
+        {% if session['user_type'] == 'doctor' %}
+        <a href="{{ url_for('edit_room_assignment', patient_id=patient.patient_id) }}" class="btn btn-primary mt-3">Edit Room Assignment</a>
+        {% endif %}
+        {% else %}
+        <p>Patient is not assigned to a room.</p>
+        {% if session['user_type'] == 'doctor' %}
+        <a href="{{ url_for('edit_room_assignment', patient_id=patient.patient_id) }}" class="btn btn-primary mt-3">Assign Room</a>
+        {% endif %}
+        {% endif %}
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="mb-4">
+    {% if session['user_type'] == 'doctor' %}
+    <a href="{{ url_for('add_treatment_record', patient_id=patient.patient_id) }}" class="btn btn-success">Add Treatment Record</a>
+    <a href="{{ url_for('add_medication', patient_id=patient.patient_id) }}" class="btn btn-success">Add Medication</a>
+    <a href="{{ url_for('add_test_result', patient_id=patient.patient_id) }}" class="btn btn-success">Add Test Result</a>
+    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    {% elif session['user_type'] == 'administrator' %}
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    {% endif %}
+</div>
+{% endblock %}
